@@ -1,0 +1,201 @@
+
+/* 1. CSS Variables */
+:root {
+    --background: #f4f6fb;
+    --white: #ffffff;
+    --primary: #6558e8;
+    --text: #25283b;
+    --muted: #777d91;
+
+    --high-bg: #ffe1e1;
+    --high-text: #d93636;
+
+    --medium-bg: #fff0cf;
+    --medium-text: #ad7600;
+
+    --low-bg: #d9f7e5;
+    --low-text: #20834b;
+}
+
+/* 2. Basic Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* 3. Body Styling */
+body {
+    font-family: Arial, sans-serif;
+    background-color: var(--background);
+    color: var(--text);
+    padding: 30px;
+}
+
+/* 4. Header */
+.header {
+    margin-bottom: 30px;
+}
+
+.header h1 {
+    font-size: 30px;
+    margin-bottom: 8px;
+}
+
+.header p {
+    color: var(--muted);
+    font-size: 15px;
+}
+
+/* 5. Add Task Section */
+.add-task {
+    background-color: var(--white);
+    padding: 22px;
+    border-radius: 12px;
+    margin-bottom: 30px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+}
+
+.add-task h2 {
+    font-size: 19px;
+    margin-bottom: 15px;
+}
+
+.add-task form {
+    display: flex;
+    gap: 12px;
+}
+
+.add-task input,
+.add-task select {
+    padding: 12px;
+    border: 1px solid #dfe2eb;
+    border-radius: 7px;
+    font-size: 14px;
+}
+
+.add-task input {
+    flex: 1;
+}
+
+.add-task select {
+    min-width: 160px;
+}
+
+.add-task button {
+    background-color: var(--primary);
+    color: white;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.add-task button:hover {
+    background-color: #5043cb;
+}
+
+/* 6. Kanban Board */
+.board {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    align-items: start;
+}
+
+/* 7. Board Columns */
+.column {
+    background-color: #e9ebf5;
+    padding: 18px;
+    border-radius: 12px;
+    min-height: 350px;
+}
+
+.column h2 {
+    font-size: 18px;
+    margin-bottom: 18px;
+}
+
+.column h2 span {
+    background-color: white;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 13px;
+    color: var(--muted);
+    margin-left: 5px;
+}
+
+/* 8. Task Cards */
+.task-card {
+    background-color: var(--white);
+    padding: 17px;
+    border-radius: 9px;
+    margin-bottom: 15px;
+    box-shadow: 0 2px 7px rgba(0, 0, 0, 0.04);
+    transition: transform 0.2s;
+}
+
+.task-card:hover {
+    transform: translateY(-3px);
+}
+
+.task-card h3 {
+    font-size: 16px;
+    margin-bottom: 12px;
+}
+
+/* 9. Priority Labels */
+.priority-high,
+.priority-medium,
+.priority-low {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+.priority-high {
+    background-color: var(--high-bg);
+    color: var(--high-text);
+}
+
+.priority-medium {
+    background-color: var(--medium-bg);
+    color: var(--medium-text);
+}
+
+.priority-low {
+    background-color: var(--low-bg);
+    color: var(--low-text);
+}
+
+/* 10. Due Dates */
+.task-card p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* 11. Mobile Responsive Design */
+@media (max-width: 700px) {
+
+    body {
+        padding: 15px;
+    }
+
+    .board {
+        grid-template-columns: 1fr;
+    }
+
+    .add-task form {
+        flex-direction: column;
+    }
+
+    .add-task input,
+    .add-task select,
+    .add-task button {
+        width: 100%;
+    }
+}
